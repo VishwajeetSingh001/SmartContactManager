@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base :: layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        About
+    </title>
+</head>
+<body>
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+                    <div class="my-card mt-1">
+                        <div th:if="${session.message}" th:classappend="${session.message.type}" class="alert" role="alert">
+                            <p th:text="${session.message.content}">
+                                <th:block th:text="${#session.removeAttribute('message')}"></th:block>
+                            </p>
+                        </div>
+                        <div class="container text-center">
+                            <img style="width:80px" src="" th:src="@{/image/membership.png}" alt="">
+                        </div>
+                        <h1 class="text-center">Register Here !!</h1>
+
+                        <form action="" th:action="@{/do_register}" method="post" th:object="${user}">
+                            <!-- Name Field -->
+                            <div class="form-group">
+                                <label for="name_field">Name</label>
+                                <input  type="text" class="form-control" id="name_field" name="name" placeholder="Enter your name" th:value="${user.name}" required>
+                            </div>
+                            <!-- Email Field -->
+                            <div class="form-group">
+                                <label for="email_field">Email</label>
+                                <input type="email" class="form-control" id="email_field" name="email" placeholder="Enter your email" th:value="${user.email}" required>
+                            </div>
+                            <!-- Password Field -->
+                            <div class="form-group">
+                                <label for="password_field">Password</label>
+                                <input type="password" class="form-control" id="password_field" name="password" placeholder="Enter your password" th:value="${user.password}" required>
+                            </div>  
+
+                            <!-- User About Field -->
+                             <div class="form-group">
+                                <textarea th:field="*{about}" placeholder="Enter Something Yourself" rows="10" class="form-control" id=""></textarea>
+                             </div>
+                            
+                             <!-- Terms and Conditions -->
+                             <div class="form-group form-check">
+                                <input type="checkbox" class="form-check-input" id="agreement" name="agreement" value="true">
+                                <label class="form-check-label" for="agreement">I agree to the terms and conditions</label>
+                             </div>
+
+                             <!-- Buttons -->
+                             <div class="container text-center">
+                                <button type="submit" class="btn bg-primary text-white btn-block">Submit</button> 
+                                <button type="reset" class="btn btn-warning btn-block">Reset</button> 
+                             </div>
+                             
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+</body>
+</html>
